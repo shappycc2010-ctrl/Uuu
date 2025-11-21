@@ -1,6 +1,16 @@
 // Simple Express backend for tracking.html
 // Save as server.js
+import path from "path";
+import { fileURLToPath } from "url";
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+app.use(express.static(__dirname));   // serve all files in root (including tracking.html)
+
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'tracking.html'));
+});
 import express from 'express';
 import cors from 'cors';
 
